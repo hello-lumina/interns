@@ -17,6 +17,12 @@ const initialPlaces: Place[] = [
   { id: 3, name: "Leśne jezioro", favorite: false, category: "nature" },
 ];
 
+const PLACE_CATEGORIES: PlaceCategory[] = ["nature", "architecture", "other"];
+
+function isPlaceCategory(value: unknown): value is PlaceCategory {
+  return value === "nature" || value === "architecture" || value === "other";
+}
+
 function getCategoryLabel(category: PlaceCategory): string {
   switch (category) {
     case "nature":
@@ -111,6 +117,17 @@ const visiblePlaces = places.filter((place) => {
     setOnlyFavorites(event.target.checked);
   }
 
+  function handleDescriptionChange(event: ChangeEvent<HTMLInputElement>) {
+    setDescription(event.target.value);
+  }
+
+  function handleCategoryChange(event: ChangeEvent<HTMLSelectElement>) {
+    const value = event.target.value;
+    if (isPlaceCategory(value)) {
+      setCategory(value);
+    }
+  }
+
   return (
     <main className="app">
       <style>{`
@@ -156,6 +173,19 @@ const visiblePlaces = places.filter((place) => {
           value={name}
           onChange={handleNameChange}
         />
+        <input
+          type="text"
+          placeholder="Opis (opcjonalnie)"
+          value={description}
+          onChange={handleDescriptionChange}
+        />
+        <select value={category} onChange={handleCategoryChange}>
+          {PLACE_CATEGORIES.map((option) => (
+            <option key={option} value={option}>
+              {getCategoryLabel(option)}
+            </option>
+          ))}
+        </select>
         <button type="submit">Dodaj</button>
       </form>
 
