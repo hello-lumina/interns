@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 
-const initialPlaces = [
+interface Place {
+  id: number;
+  name: string;
+  favorite: boolean;
+}
+
+const initialPlaces: Place[] = [
   { id: 1, name: "Latarnia morska", favorite: false },
   { id: 2, name: "Stary wiadukt", favorite: true },
   { id: 3, name: "Leśne jezioro", favorite: false },
 ];
 
-function loadPlaces(){
+function loadPlaces(): Place[] {
   const saved = localStorage.getItem("places");
   if(saved){
     return JSON.parse(saved);
@@ -15,10 +22,10 @@ function loadPlaces(){
 }
 
 export default function App() {
-  const [places, setPlaces] = useState(loadPlaces);
-  const [name, setName] = useState("");
-  const [search, setSearch] = useState("");
-  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [places, setPlaces] = useState<Place[]>(loadPlaces);
+  const [name, setName] = useState<string>("");
+  const [search, setSearch] = useState<string>("");
+  const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
 
 const visiblePlaces = places.filter((place) => {
   const matchesSearch = place.name
@@ -36,7 +43,7 @@ const visiblePlaces = places.filter((place) => {
     localStorage.setItem("places", JSON.stringify(places));
   }, [places]);
 
-  function addPlace(event) {
+  function addPlace(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim()) return;
 
@@ -50,7 +57,7 @@ const visiblePlaces = places.filter((place) => {
     setName("");
   }
 
-  function toggleFavorite(id) {
+  function toggleFavorite(id: number) {
     const updatedPlaces = places.map((place) => {
       if (place.id === id){
         return{
@@ -63,7 +70,7 @@ const visiblePlaces = places.filter((place) => {
     setPlaces(updatedPlaces);
   }
 
-  function removePlace(id) {
+  function removePlace(id: number) {
     setPlaces(places.filter((place) => place.id !== id));
   }
 
