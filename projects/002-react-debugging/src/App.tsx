@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 
 interface Place {
   id: number;
@@ -73,6 +73,18 @@ const visiblePlaces = places.filter((place) => {
   function removePlace(id: number) {
     setPlaces(places.filter((place) => place.id !== id));
   }
+ 
+  function handleNameChange(event: ChangeEvent<HTMLInputElement>) {
+    setName(event.target.value);
+  }
+
+  function handleSearchChange(event: ChangeEvent<HTMLInputElement>) {
+    setSearch(event.target.value);
+  }
+
+  function handleOnlyFavoritesChange(event: ChangeEvent<HTMLInputElement>) {
+    setOnlyFavorites(event.target.checked);
+  }
 
   return (
     <main className="app">
@@ -117,7 +129,7 @@ const visiblePlaces = places.filter((place) => {
           type="text"
           placeholder="Nazwa miejsca"
           value={name}
-          onChange={(event) => setName(event.target.value)}
+          onChange={handleNameChange}
         />
         <button type="submit">Dodaj</button>
       </form>
@@ -127,16 +139,14 @@ const visiblePlaces = places.filter((place) => {
           type="search"
           placeholder="Szukaj miejsc..."
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={handleSearchChange}
         />
 
         <label>
           <input
             type="checkbox"
             checked={onlyFavorites}
-            onChange={(event) =>
-              setOnlyFavorites(event.target.checked)
-            }
+            onChange={handleOnlyFavoritesChange}
           />
           Tylko ulubione
         </label>
