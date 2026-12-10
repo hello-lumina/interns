@@ -17,6 +17,21 @@ const initialPlaces: Place[] = [
   { id: 3, name: "Leśne jezioro", favorite: false, category: "nature" },
 ];
 
+function getCategoryLabel(category: PlaceCategory): string {
+  switch (category) {
+    case "nature":
+      return "Przyroda";
+    case "architecture":
+      return "Architektura";
+    case "other":
+      return "Inne";
+    default: {
+      const exhaustiveCheck: never = category;
+      return exhaustiveCheck;
+    }
+  }
+}
+
 function loadPlaces(): Place[] {
   const saved = localStorage.getItem("places");
   if(saved){
