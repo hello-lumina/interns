@@ -38,12 +38,40 @@ function getCategoryLabel(category: PlaceCategory): string {
   }
 }
 
+function parsePlace(value: unknown): Place | null {
+  if (typeof value !== "object" || value === null) return null;
+  if (!("id" in value) || typeof value.id !== "number") return null;
+  if (!("name" in value) || typeof value.name !== "string") return null;
+  if (!("favorite" in value) || typeof value.favorite !== "boolean") return null;
+
+  const category =
+    "category" in value && isPlaceCategory(value.category) ? value.category : "other";
+  const description =
+    "description" in value && typeof value.description === "string" ? value.description : undefined;
+
+  return { id: value.id, name: value.name, favorite: value.favorite, category, description };
+}
+
 function loadPlaces(): Place[] {
   const saved = localStorage.getItem("places");
-  if(saved){
-    return JSON.parse(saved);
+  if (!saved) return initialPlaces;
+
+  let data: unknown;
+  try {
+    data = JSON.parse(saved);
+  } catch {
+    return initialPlaces;
   }
-  return initialPlaces
+
+  if (!Array.isArray(data)) return initialPlaces;
+
+  const items: unknown[] = data;
+  const places: Place[] = [];
+  for (const item of items) {
+    const place = parsePlace(item);
+    if (place) places.push(place);
+  }
+  return places;
 }
 
 export default function App() {
