@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 
+type PlaceCategory = "nature" | "architecture" | "other";
+
 interface Place {
   id: number;
   name: string;
   favorite: boolean;
+  category: PlaceCategory;
+  description?: string;
 }
 
 const initialPlaces: Place[] = [
-  { id: 1, name: "Latarnia morska", favorite: false },
-  { id: 2, name: "Stary wiadukt", favorite: true },
-  { id: 3, name: "Leśne jezioro", favorite: false },
+  { id: 1, name: "Latarnia morska", favorite: false, category: "architecture" },
+  { id: 2, name: "Stary wiadukt", favorite: true, category: "architecture", description: "Ciekawe miejsce do zwiedzania" },
+  { id: 3, name: "Leśne jezioro", favorite: false, category: "nature" },
 ];
 
 function loadPlaces(): Place[] {
@@ -26,6 +30,8 @@ export default function App() {
   const [name, setName] = useState<string>("");
   const [search, setSearch] = useState<string>("");
   const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
+  const [category, setCategory] = useState<PlaceCategory>("other");
+  const [description, setDescription] = useState<string>("");
 
 const visiblePlaces = places.filter((place) => {
   const matchesSearch = place.name
@@ -51,10 +57,14 @@ const visiblePlaces = places.filter((place) => {
       id: Date.now(),
       name: name.trim(),
       favorite: false,
+      category: category,
+      description: description.trim() || undefined,
     };
 
     setPlaces([...places, newPlace]);
     setName("");
+    setDescription("");
+    setCategory("other");
   }
 
   function toggleFavorite(id: number) {
