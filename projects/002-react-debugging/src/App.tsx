@@ -212,7 +212,11 @@ const visiblePlaces = places.filter((place) => {
       <ul>
         {visiblePlaces.map((place) => (
           <li className="place" key={place.id}>
-            <span>{place.name}</span>
+            <div>
+              <span>{place.name}</span>
+              <span> · {getCategoryLabel(place.category)}</span>
+              {place.description && <p>{place.description}</p>}
+            </div>
 
             <div>
               <button 
