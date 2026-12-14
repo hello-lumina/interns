@@ -48,7 +48,7 @@ test('wyszukuje miejsca po nazwie', async ({ page }) => {
     await expect(page.getByText('Leśne jezioro')).not.toBeVisible();
 });
 
-test('filtruje tylko u;ubione', async ({ page }) => {
+test('filtruje tylko ulubione', async ({ page }) => {
     await page.goto('/');
 
     await page.getByLabel('Tylko ulubione').check();
@@ -86,4 +86,15 @@ test('odczytuje miejsca z localStorage', async ({ page }) => {
     await expect(page.getByText('Test miejsce')).toBeVisible();
     await expect(page.getByText('Latarnia morska')).not.toBeVisible();
     await expect(page.getByText('Liczba miejsc: 1')).toBeVisible();
+});
+
+test('nie dodaje miejsca z pustą nazwą', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('button', { name: 'Dodaj' }).click();
+    await expect(page.getByText('Liczba miejsc: 3')).toBeVisible();
+
+    await page.getByLabel('Nazwa miejsca').fill('   ');
+    await page.getByRole('button', { name: 'Dodaj' }).click();
+    await expect(page.getByText('Liczba miejsc: 3')).toBeVisible();
 });
