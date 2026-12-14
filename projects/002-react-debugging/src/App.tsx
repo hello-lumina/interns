@@ -198,16 +198,18 @@ const visiblePlaces = places.filter((place) => {
         <input
           type="text"
           placeholder="Nazwa miejsca"
+          aria-label="Nazwa miejsca"
           value={name}
           onChange={handleNameChange}
         />
         <input
           type="text"
           placeholder="Opis (opcjonalnie)"
+          aria-label="Opis miejsca"
           value={description}
           onChange={handleDescriptionChange}
         />
-        <select value={category} onChange={handleCategoryChange}>
+        <select value={category} onChange={handleCategoryChange} aria-label="Kategoria">
           {PLACE_CATEGORIES.map((option) => (
             <option key={option} value={option}>
               {getCategoryLabel(option)}
@@ -221,6 +223,7 @@ const visiblePlaces = places.filter((place) => {
         <input
           type="search"
           placeholder="Szukaj miejsc..."
+          aria-label="Szukaj"
           value={search}
           onChange={handleSearchChange}
         />
