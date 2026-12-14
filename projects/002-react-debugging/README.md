@@ -14,3 +14,26 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Testy E2E (Playwright)
+
+Pierwsza instalacja:
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+Uruchomienie testów:
+
+```bash
+npm run test:e2e
+```
+
+Playwright sam uruchamia aplikację (`npm run dev`) przed testami.
+
+Tryb UI (podgląd testów krok po kroku):
+
+```bash
+npx playwright test --ui
+```
