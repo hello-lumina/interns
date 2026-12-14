@@ -27,3 +27,13 @@ test('usuwa miejsce', async ({ page }) => {
   await expect(page.getByText('Latarnia morska')).not.toBeVisible();
   await expect(page.getByText('Liczba miejsc: 2')).toBeVisible();
 });
+
+test('oznacza miejsce jako ulubione', async ({ page }) => {
+  await page.goto('/');
+
+  const star = page.getByRole('button', { name: 'Ulubione: Latarnia morska' });
+
+  await expect(star).toHaveAttribute('aria-pressed', 'false');
+  await star.click();
+  await expect(star).toHaveAttribute('aria-pressed', 'true');
+});
