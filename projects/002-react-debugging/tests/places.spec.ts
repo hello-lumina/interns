@@ -1,15 +1,14 @@
 import { test, expect } from '@playwright/test';
+test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+});
 
 test('pokazuje strone z lista miejsc', async ({ page }) => {
-    await page.goto('/');
-
     await expect(page.getByRole('heading', { name: 'Moje miejsca' })).toBeVisible();
     await expect(page.getByText('Latarnia morska')).toBeVisible();
 });
 
 test('dodaje nowe miejsce', async ({ page }) => {
-    await page.goto('/');
-
     await page.getByLabel('Nazwa miejsca').fill('Ratusz w Elblągu');
     await page.getByLabel('Kategoria').selectOption('architecture');
     await page.getByRole('button', { name: 'Dodaj' }).click();
@@ -20,8 +19,6 @@ test('dodaje nowe miejsce', async ({ page }) => {
 });
 
 test('usuwa miejsce', async ({ page }) => {
-    await page.goto('/');
-
     await page.getByRole('button', { name: 'Usuń: Latarnia morska' }).click();
 
     await expect(page.getByText('Latarnia morska')).not.toBeVisible();
@@ -29,8 +26,6 @@ test('usuwa miejsce', async ({ page }) => {
 });
 
 test('oznacza miejsce jako ulubione', async ({ page }) => {
-    await page.goto('/');
-
     const star = page.getByRole('button', { name: 'Ulubione: Latarnia morska' });
 
     await expect(star).toHaveAttribute('aria-pressed', 'false');
@@ -39,7 +34,6 @@ test('oznacza miejsce jako ulubione', async ({ page }) => {
 });
 
 test('wyszukuje miejsca po nazwie', async ({ page }) => {
-    await page.goto('/');
 
     await page.getByLabel('Szukaj').fill('wiadukt');
 
@@ -49,7 +43,6 @@ test('wyszukuje miejsca po nazwie', async ({ page }) => {
 });
 
 test('filtruje tylko ulubione', async ({ page }) => {
-    await page.goto('/');
 
     await page.getByLabel('Tylko ulubione').check();
 
@@ -59,8 +52,6 @@ test('filtruje tylko ulubione', async ({ page }) => {
 });
 
 test('zapisuje miejsca w localStorage', async ({ page }) => {
-    await page.goto('/');
-
     await page.getByLabel('Nazwa miejsca').fill('Ratusz w Elblągu');
     await page.getByRole('button', { name: 'Dodaj' }).click();
 
@@ -73,7 +64,6 @@ test('zapisuje miejsca w localStorage', async ({ page }) => {
 });
 
 test('odczytuje miejsca z localStorage', async ({ page }) => {
-    await page.goto('/');
 
     await page.evaluate(() => {
         localStorage.setItem('places', JSON.stringify([
@@ -89,7 +79,6 @@ test('odczytuje miejsca z localStorage', async ({ page }) => {
 });
 
 test('nie dodaje miejsca z pustą nazwą', async ({ page }) => {
-    await page.goto('/');
 
     await page.getByRole('button', { name: 'Dodaj' }).click();
     await expect(page.getByText('Liczba miejsc: 3')).toBeVisible();
