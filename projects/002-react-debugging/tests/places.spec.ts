@@ -18,3 +18,12 @@ test('dodaje nowe miejsce', async ({ page }) => {
   await expect(page.getByText('Liczba miejsc: 4')).toBeVisible();
   await expect(page.getByLabel('Nazwa miejsca')).toHaveValue('');
 });
+
+test('usuwa miejsce', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: 'Usuń: Latarnia morska' }).click();
+
+  await expect(page.getByText('Latarnia morska')).not.toBeVisible();
+  await expect(page.getByText('Liczba miejsc: 2')).toBeVisible();
+});
